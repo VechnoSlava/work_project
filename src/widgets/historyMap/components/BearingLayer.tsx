@@ -2,7 +2,7 @@ import { Fragment, useEffect, useMemo, useState } from 'react'
 import { Marker, Polyline, useMap } from 'react-leaflet'
 import L, { LatLng } from 'leaflet'
 import { useAppSelector } from '@/app/store/hooks'
-import { selectRadarsList } from '@/shared/webSocket/serverConnectionSlice'
+import { selectRadarsHistoryList } from '@/widgets/radarsHistoryTable/model/radarsHistoryTableSlice'
 import type { IRadarsList } from '@/shared/webSocket/IWebSocket'
 import { selectSelectedRadars } from '@/widgets/radarsHistoryTable'
 
@@ -44,7 +44,7 @@ const getBearingEndpoint = (origin: LatLng, bearingDeg: number, map: L.Map): Lat
  * Выбранные в таблице радары подсвечиваются (толще линия, полная непрозрачность).
  */
 export const BearingLayer = () => {
-	const radars = useAppSelector(selectRadarsList)
+	const radars = useAppSelector(selectRadarsHistoryList)
 	const selectedRadars = useAppSelector(selectSelectedRadars)
 	const map = useMap()
 

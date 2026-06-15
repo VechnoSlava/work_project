@@ -19,8 +19,12 @@ import { IoIosConstruct } from 'react-icons/io'
 import { useAppDispatch, useAppSelector } from '@/app/store/hooks'
 import { formatDateTimeRu, formatNumber } from '@/shared/utils/utils'
 import { IRadarsList, WebSocketMessage } from '@/shared/webSocket/IWebSocket'
-import { selectRadarsList, sendMessage } from '@/shared/webSocket/serverConnectionSlice'
-import { addSelectedRadars } from '../model/radarsHistoryTableSlice'
+import { sendMessage } from '@/shared/webSocket/serverConnectionSlice'
+import {
+	selectRadarsHistoryList,
+	addSelectedRadars,
+	clearRadarsHistoryList,
+} from '../model/radarsHistoryTableSlice'
 import { CreateRadarCardForm } from '@/features/formCreateRadarCard'
 
 //Form table DataGrid
@@ -137,7 +141,7 @@ export const RadarsHistoryTable = () => {
 	const [rowSelectionModel, setRowSelectionModel] = useState<GridRowSelectionModel>([])
 	const [modalCreateRadar, setModalCreateRadar] = useState<IRadarsList | null>(null)
 	const dispatch = useAppDispatch()
-	const dataRadars = useAppSelector(selectRadarsList)
+	const dataRadars = useAppSelector(selectRadarsHistoryList)
 
 	// Function for get uid from selected rows
 	const getSelectedUids = () => {
@@ -168,6 +172,13 @@ export const RadarsHistoryTable = () => {
 			sendMessageToWebSocket()
 		}
 	}, [rowSelectionModel])
+
+	// Очистка данных таблицы БД при размонтировании
+	useEffect(() => {
+		return () => {
+			dispatch(clearRadarsHistoryList())
+		}
+	}, [dispatch])
 
 	//Open ContextMenu
 	const handleContextMenuOpen = (event: React.MouseEvent) => {

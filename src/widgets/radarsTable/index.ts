@@ -1,8 +1,9 @@
 export { RadarsTable } from './ui/radarsTable'
 export {
 	radarsTableSlice,
+	updateRadarsList,
 	addSelectedRadars,
-	// addSelectedColor,
+	clearRadarsList,
+	selectRadarsList,
 	selectSelectedRadars,
-	// selectSelectedColorsRadars,
 } from './model/radarsTableSlice'

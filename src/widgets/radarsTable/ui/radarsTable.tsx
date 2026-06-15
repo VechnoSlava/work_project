@@ -19,8 +19,8 @@ import { IoIosConstruct } from 'react-icons/io'
 import { useAppDispatch, useAppSelector } from '@/app/store/hooks'
 import { formatDateTimeRu, formatNumber } from '@/shared/utils/utils'
 import { IRadarsList, WebSocketMessage } from '@/shared/webSocket/IWebSocket'
-import { selectRadarsList, sendMessage } from '@/shared/webSocket/serverConnectionSlice'
-import { addSelectedRadars } from '../model/radarsTableSlice'
+import { sendMessage } from '@/shared/webSocket/serverConnectionSlice'
+import { selectRadarsList, addSelectedRadars, clearRadarsList } from '../model/radarsTableSlice'
 import { CreateRadarCardForm } from '@/features/formCreateRadarCard'
 
 //Form table DataGrid
@@ -168,6 +168,13 @@ export const RadarsTable = () => {
 			sendMessageToWebSocket()
 		}
 	}, [rowSelectionModel])
+
+	// Очистка данных таблицы при размонтировании
+	useEffect(() => {
+		return () => {
+			dispatch(clearRadarsList())
+		}
+	}, [dispatch])
 
 	//Open ContextMenu
 	const handleContextMenuOpen = (event: React.MouseEvent) => {

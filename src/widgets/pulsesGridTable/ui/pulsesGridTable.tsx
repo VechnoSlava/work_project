@@ -13,7 +13,8 @@ import { visuallyHidden } from '@mui/utils'
 import styles from './pulsesGridTable.module.css'
 import { formatNumber } from '@/shared/utils/utils'
 import { useAppDispatch, useAppSelector } from '@/app/store/hooks'
-import { selectTadsTable, sendMessage } from '@/shared/webSocket/serverConnectionSlice'
+import { sendMessage } from '@/shared/webSocket/serverConnectionSlice'
+import { selectTadsTable } from '../model/radarPulsesSlice'
 import { ITadRadarList, WebSocketMessage } from '@/shared/webSocket/IWebSocket'
 import {
 	StyledTableCell,

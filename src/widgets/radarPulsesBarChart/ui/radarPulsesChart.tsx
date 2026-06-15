@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { radarPulsesBarChart } from './radarPulsesBarChart'
 import styles from './radarPulsesChart.module.css'
-import { selectTadsChart, selectTadsTable } from '@/shared/webSocket/serverConnectionSlice'
+import { selectTadsChart, selectTadsTable } from '@/widgets/pulsesGridTable'
 import { useAppSelector } from '@/app/store/hooks'
 import { selectSelectedPulse } from '@/widgets/pulsesGridTable/model/radarPulsesSlice'
 import { selectSelectedRadars } from '@/widgets/radarsTable'

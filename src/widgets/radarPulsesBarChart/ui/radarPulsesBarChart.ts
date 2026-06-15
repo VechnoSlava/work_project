@@ -246,7 +246,7 @@ export class RadarPulsesBarChart {
 			this.segmentsSeries = []
 
 			// Add data chart
-			const tadChart = store.getState().serverConnection.tads.tadChart
+			const tadChart = store.getState().radarPulses.tads.tadChart
 			const colorsSeries = store.getState().radarsTable.selectedRadars.map(radar => radar.color)
 			if (tadChart.length > 0 && colorsSeries.length === 0) {
 				console.log('updateSegmentSeries: цвета радаров ещё не загружены, пропускаем')

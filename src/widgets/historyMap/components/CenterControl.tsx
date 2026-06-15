@@ -2,7 +2,7 @@ import { useMap } from 'react-leaflet'
 import { LatLng } from 'leaflet'
 import { useMemo } from 'react'
 import { useAppSelector } from '@/app/store/hooks'
-import { selectRadarsList } from '@/shared/webSocket/serverConnectionSlice'
+import { selectRadarsHistoryList } from '@/widgets/radarsHistoryTable/model/radarsHistoryTableSlice'
 import { PANEL_STYLE, BTN_LAST, onHover, stopMapPropagation } from '../lib/mapStyles'
 import { SvgIcon } from '@/shared/icons/icons'
 import config from '../../../../config.json'
@@ -14,7 +14,7 @@ import config from '../../../../config.json'
  */
 export const CenterControl = () => {
 	const map = useMap()
-	const radars = useAppSelector(selectRadarsList)
+	const radars = useAppSelector(selectRadarsHistoryList)
 
 	/** Координаты собственного местоположения из первого радара с origin */
 	const ownPosition = useMemo((): LatLng | null => {

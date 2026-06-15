@@ -4,10 +4,11 @@ import {
 	connectToServerSuccess,
 	connectToServerFailure,
 	disconnectToServer,
-	updateRadarsList,
 	sendMessage,
-	updateTads,
 } from './serverConnectionSlice'
+import { updateRadarsList } from '@/widgets/radarsTable/model/radarsTableSlice'
+import { updateRadarsHistoryList } from '@/widgets/radarsHistoryTable/model/radarsHistoryTableSlice'
+import { updateTads } from '@/widgets/pulsesGridTable/model/radarPulsesSlice'
 import config from '../../../config.json'
 import { AppDispatch, RootState } from '@/app/store/store'
 import { IWebSocket } from './IWebSocket'
@@ -68,13 +69,11 @@ export const webSocketMiddleware: Middleware<{}, RootState, Dispatch<PayloadActi
 					/*------------------Data Base----------------------- */
 				} else if (message['id'] === 4) {
 					console.log('Получены данные:', message)
-					// infoPulseChart.updateDataInfoPulseChart(message)
-					// dispatch(updateRadarsList(message))
-					dispatch(addLog('Данные СП из БД получены'))
+					dispatch(updateRadarsHistoryList(message))
 					dispatch(addLog('Данные таблицы целей РЛС из БД получены'))
 				} else if (message['id'] === 5) {
 					console.log('Получены данные:', message)
-					// dispatch(updateTads(message))
+					// TODO: history pulses slice (когда появится radarHistoryPulses)
 					dispatch(addLog('Данные импульсов РЛС из БД получены'))
 				} else if (message['id'] === 6) {
 					console.log('Получены данные:', message)
