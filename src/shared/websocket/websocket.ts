@@ -65,6 +65,21 @@ export const webSocketMiddleware: Middleware<{}, RootState, Dispatch<PayloadActi
 					console.log('Получены данные:', message)
 					infoPulseChart.updateDataInfoPulseChart(message)
 					dispatch(addLog('Данные графиков импульса получены'))
+					/*------------------Data Base----------------------- */
+				} else if (message['id'] === 4) {
+					console.log('Получены данные:', message)
+					// infoPulseChart.updateDataInfoPulseChart(message)
+					// dispatch(updateRadarsList(message))
+					dispatch(addLog('Данные СП из БД получены'))
+					dispatch(addLog('Данные таблицы целей РЛС из БД получены'))
+				} else if (message['id'] === 5) {
+					console.log('Получены данные:', message)
+					// dispatch(updateTads(message))
+					dispatch(addLog('Данные импульсов РЛС из БД получены'))
+				} else if (message['id'] === 6) {
+					console.log('Получены данные:', message)
+					// infoPulseChart.updateDataInfoPulseChart(message)
+					dispatch(addLog('Данные графиков импульса из БД получены'))
 				}
 			}
 		}
