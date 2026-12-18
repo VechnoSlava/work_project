@@ -12,6 +12,7 @@ import dataSelectedRadars from '@/shared/dataTest/message id=102 (click_radars).
 import dataSelectedPulse from '@/shared/dataTest/message id=3.json'
 import { addSelectedRadars } from '@/widgets/radarsTable'
 import { infoPulseChart } from '@/widgets/infoChartRadarPulse'
+import { chartPulseInfoCard } from '@/widgets/infoChartCardPulse'
 
 export const ButtonTestMessage = () => {
 	const dispatch = useAppDispatch()
@@ -22,6 +23,7 @@ export const ButtonTestMessage = () => {
 		dispatch(addSelectedRadars(dataSelectedRadars))
 		dispatch(updateTads(dataPulses))
 		infoPulseChart.updateDataInfoPulseChart(dataSelectedPulse)
+		chartPulseInfoCard.updateDataInfoPulseChart(dataSelectedPulse)
 	}
 
 	return (

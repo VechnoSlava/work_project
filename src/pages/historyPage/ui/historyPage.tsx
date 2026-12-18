@@ -6,7 +6,6 @@ import { HistoryMap } from '@/widgets/historyMap'
 import { RadarPulsesChart } from '@/widgets/radarPulsesBarChart'
 import { PulsesGridTable } from '@/widgets/pulsesGridTable'
 import { InfoChartRadarPulse } from '@/widgets/infoChartRadarPulse'
-import { SpectrumPanorama } from '@/widgets/spectrumPanorama'
 import { RadarsHistoryTable } from '@/widgets/radarsHistoryTable'
 
 export const HistoryPage = () => {
@@ -20,7 +19,6 @@ export const HistoryPage = () => {
 				<SplitFrame frameDirection="horizontal">
 					{secondWindowOpened ? null : <HistoryMap />}
 					<RadarsHistoryTable />
-					<SpectrumPanorama />
 				</SplitFrame>
 				<SplitFrame frameDirection="horizontal">
 					<SplitFrame frameDirection="vertical">

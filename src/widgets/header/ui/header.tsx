@@ -32,7 +32,6 @@ export const Header = () => {
 		<>
 			<ButtonConnectToServer />
 			{!isHistoryArea && <ButtonWorkSettings />}
-			{!isHistoryArea && <TechCommandsButton />}
 			{!isMainArea && <ButtonSideMenuFilters />}
 			<ButtonTestMessage />
 		</>
@@ -74,6 +73,7 @@ export const Header = () => {
 				{/* 5. Тех. режим — отдельно в правом краю */}
 				{!isHistoryArea && (
 					<div className={styles.header__techMode}>
+						<TechCommandsButton />
 						<TechModeButton />
 					</div>
 				)}
